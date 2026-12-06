@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chính sách quyền riêng tư — Trợ Lý Cá Nhân</title>
+  <meta name="description" content="Chính sách quyền riêng tư và tuyên bố sử dụng Google Drive AppData API của ứng dụng Trợ Lý Cá Nhân." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Logo Trợ Lý Cá Nhân" />
+        <span>
+          Trợ Lý Cá Nhân
+          <small>PersonalAssistant • Android</small>
+        </span>
+      </a>
+
+      <button class="mobile-toggle" type="button" data-mobile-toggle aria-expanded="false" aria-label="Mở menu">
+        ☰
+      </button>
+
+      <ul class="nav-menu" data-nav-menu>
+        <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+        <li class="has-submenu">
+          <button type="button" class="nav-link" data-submenu-trigger aria-expanded="false">
+            Chức năng
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="submenu">
+            <li class="submenu-item">
+              <a href="features/calendar.html">
+                <span class="submenu-icon">📅</span>
+                <span><span class="submenu-title">Lịch &amp; Âm lịch Việt Nam</span><span class="submenu-desc">Chế độ Tuần/Tháng/Năm &amp; popup ngày</span></span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a href="features/tasks.html">
+                <span class="submenu-icon">⏰</span>
+                <span><span class="submenu-title">Nhắc việc &amp; Báo thức</span><span class="submenu-desc">Nhắc việc nhóm, lặp linh hoạt, Gia hạn</span></span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a href="features/finance.html">
+                <span class="submenu-icon">💳</span>
+                <span><span class="submenu-title">Thu / Chi &amp; Thẻ tín dụng</span><span class="submenu-desc">50+ ngân hàng VN &amp; cảnh báo sao kê</span></span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a href="features/sync.html">
+                <span class="submenu-icon">☁️</span>
+                <span><span class="submenu-title">Đồng bộ Google Drive</span><span class="submenu-desc">Offline-first với Room DB &amp; Drive AppData</span></span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li><a href="privacy.html" class="nav-link active">Quyền riêng tư</a></li>
+        <li><a href="terms.html" class="nav-link">Điều khoản</a></li>
+        <li><a href="index.html#contact" class="nav-link">Liên hệ</a></li>
+      </ul>
+
+      <a href="features/sync.html" class="nav-cta desktop-only">Tìm hiểu đồng bộ</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Trang chủ</a> / <span>Chính sách quyền riêng tư</span>
+      </div>
+      <h1>Chính sách quyền riêng tư</h1>
+      <p>Cập nhật lần cuối: 06/12/2026 • Áp dụng cho ứng dụng Android <strong>Trợ Lý Cá Nhân</strong> (<code>com.personal.assistant</code>).</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <article class="doc-card">
+        <h2>1. Dữ liệu chúng tôi lưu trữ</h2>
+        <p>
+          <strong>Trợ Lý Cá Nhân</strong> hoạt động theo mô hình <strong>Offline-First</strong>. Toàn bộ dữ liệu bạn tạo (công việc nhắc hẹn, danh mục kiểm tra, chu kỳ lặp, giao dịch thu/chi và tên nguồn tiền/ngân hàng) được lưu cục bộ trong cơ sở dữ liệu Room SQLite trên thiết bị của bạn.
+        </p>
+        <p>
+          Chúng tôi <strong>không</strong> vận hành máy chủ lưu trữ trung tâm, <strong>không</strong> thu thập thông tin nhận dạng cá nhân để quảng cáo, và <strong>không</strong> bán hoặc chia sẻ dữ liệu của bạn cho bên thứ ba.
+        </p>
+
+        <h2>2. Quyền truy cập Google &amp; Google Drive API (Tùy chọn)</h2>
+        <p>
+          Nếu bạn chủ động bật tính năng <strong>Đồng bộ Google Drive</strong> trong ứng dụng:
+        </p>
+        <ul>
+          <li><strong>Thông tin tài khoản:</strong> Ứng dụng chỉ đọc địa chỉ email Google của bạn để hiển thị tài khoản đang liên kết đồng bộ.</li>
+          <li><strong>Phạm vi truy cập (Scope):</strong> Ứng dụng chỉ yêu cầu quyền <code>https://www.googleapis.com/auth/drive.appdata</code>. Quyền này chỉ cho phép ứng dụng tạo, đọc và cập nhật tệp sao lưu của chính ứng dụng (<code>personal_assistant_sync.json</code>) bên trong thư mục ẩn <strong>Application Data (<code>appDataFolder</code>)</strong> trên Google Drive của bạn.</li>
+          <li><strong>Giới hạn truy cập:</strong> Ứng dụng tuyệt đối <strong>không thể xem, sửa hoặc xóa</strong> bất kỳ tệp tin, ảnh hoặc tài liệu cá nhân nào khác trên Google Drive của bạn.</li>
+        </ul>
+
+        <div class="notice-box">
+          <strong>Tuyên bố tuân thủ Google API Services User Data Policy:</strong> Việc sử dụng và truyền tải thông tin nhận được từ Google APIs của Trợ Lý Cá Nhân tuân thủ nghiêm ngặt
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" style="color: var(--brand-red); font-weight: 700; text-decoration: underline;">Google API Services User Data Policy</a>, bao gồm các yêu cầu về Giới hạn sử dụng (Limited Use).
+        </div>
+
+        <h2>3. Quyền hệ thống trên Android</h2>
+        <ul>
+          <li><strong>Thông báo &amp; Báo thức chính xác (<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>USE_FULL_SCREEN_INTENT</code>):</strong> Dùng để hiển thị thông báo nhắc việc trước hạn và bật màn hình chuông báo đúng giờ.</li>
+          <li><strong>Khởi động cùng hệ thống (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> Dùng để tự động khôi phục lịch báo thức nhắc việc sau khi bạn khởi động lại điện thoại.</li>
+          <li><strong>Internet &amp; Trạng thái mạng (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Chỉ sử dụng khi bạn bật tính năng đồng bộ dữ liệu với Google Drive.</li>
+        </ul>
+
+        <h2>4. Xóa dữ liệu &amp; Thu hồi quyền</h2>
+        <p>
+          Bạn có thể ngừng đồng bộ bất cứ lúc nào bằng cách nhấn <strong>Đăng xuất</strong> ngay trong mục <em>Đồng bộ Google Drive</em> của ứng dụng, hoặc thu hồi quyền truy cập của ứng dụng trong phần
+          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" style="color: var(--brand-red); font-weight: 700; text-decoration: underline;">Quản lý quyền ứng dụng bên thứ ba của Tài khoản Google</a>.
+          Khi xóa ứng dụng khỏi thiết bị, toàn bộ dữ liệu cục bộ sẽ bị xóa theo.
+        </p>
+
+        <h2>5. Liên hệ</h2>
+        <p>
+          Nếu có bất kỳ câu hỏi nào về quyền riêng tư hoặc bảo mật dữ liệu, vui lòng liên hệ:
+          <a href="mailto:minhquang1110@gmail.com" style="color: var(--brand-red); font-weight: 700;">minhquang1110@gmail.com</a>.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; border-top: none; padding-top: 0;">
+        <span>© 2026 Trợ Lý Cá Nhân (com.personal.assistant).</span>
+        <span><a href="index.html">Trang chủ</a> • <a href="terms.html">Điều khoản sử dụng</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

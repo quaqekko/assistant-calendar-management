@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đồng bộ Google Drive — Trợ Lý Cá Nhân</title>
+  <meta name="description" content="Chi tiết kiến trúc Offline-First và đồng bộ đa thiết bị riêng tư qua Google Drive AppData của Trợ Lý Cá Nhân." />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo.png" alt="Logo Trợ Lý Cá Nhân" />
+        <span>
+          Trợ Lý Cá Nhân
+          <small>PersonalAssistant • Android</small>
+        </span>
+      </a>
+
+      <button class="mobile-toggle" type="button" data-mobile-toggle aria-expanded="false" aria-label="Mở menu">
+        ☰
+      </button>
+
+      <ul class="nav-menu" data-nav-menu>
+        <li><a href="../index.html" class="nav-link">Trang chủ</a></li>
+        <li class="has-submenu">
+          <button type="button" class="nav-link active" data-submenu-trigger aria-expanded="false">
+            Chức năng
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="submenu">
+            <li class="submenu-item">
+              <a href="calendar.html">
+                <span class="submenu-icon">📅</span>
+                <span><span class="submenu-title">Lịch &amp; Âm lịch Việt Nam</span><span class="submenu-desc">Chế độ Tuần/Tháng/Năm &amp; popup ngày</span></span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a href="tasks.html">
+                <span class="submenu-icon">⏰</span>
+                <span><span class="submenu-title">Nhắc việc &amp; Báo thức</span><span class="submenu-desc">Nhắc việc nhóm, lặp linh hoạt, Gia hạn</span></span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a href="finance.html">
+                <span class="submenu-icon">💳</span>
+                <span><span class="submenu-title">Thu / Chi &amp; Thẻ tín dụng</span><span class="submenu-desc">50+ ngân hàng VN &amp; cảnh báo sao kê</span></span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a href="sync.html" class="active">
+                <span class="submenu-icon">☁️</span>
+                <span><span class="submenu-title">Đồng bộ Google Drive</span><span class="submenu-desc">Offline-first với Room DB &amp; Drive AppData</span></span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li><a href="../privacy.html" class="nav-link">Quyền riêng tư</a></li>
+        <li><a href="../terms.html" class="nav-link">Điều khoản</a></li>
+        <li><a href="../index.html#contact" class="nav-link">Liên hệ</a></li>
+      </ul>
+
+      <a href="../privacy.html" class="nav-cta desktop-only">Quyền riêng tư</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Trang chủ</a> / <a href="../index.html">Chức năng</a> / <span>Đồng bộ Google Drive</span>
+      </div>
+      <h1>Offline-First &amp; Đồng bộ Google Drive AppData</h1>
+      <p>Dữ liệu luôn sẵn sàng ngay cả khi không có Internet, tự động sao lưu và gộp thông minh giữa các thiết bị Android qua tài khoản Google của riêng bạn.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>Hoạt động Offline hoàn toàn</h3>
+          <p>Mọi thao tác thêm việc, ghi chép thu/chi được lưu tức thì vào cơ sở dữ liệu Room SQLite trên máy. Khi có mạng trở lại, <code>WorkManager</code> tự động đồng bộ nền.</p>
+        </div>
+
+        <div class="detail-box">
+          <h3>Riêng tư tuyệt đối với AppData</h3>
+          <p>Chỉ dùng quyền <code>drive.appdata</code> lưu tệp <code>personal_assistant_sync.json</code> trong thư mục ẩn của chính ứng dụng — không đọc tệp cá nhân khác trên Drive và không qua máy chủ trung gian.</p>
+        </div>
+
+        <div class="detail-box">
+          <h3>Gộp Last-Write-Wins &amp; Đặt lại chuông</h3>
+          <p>So sánh dấu thời gian <code>updatedAt</code> trên từng bản ghi UUID để giữ bản mới nhất, truyền trạng thái xóa mềm sạch sẽ và tự động khôi phục lịch báo thức trên máy mới.</p>
+        </div>
+      </div>
+
+      <div class="subpage-switcher">
+        <a href="calendar.html" class="switcher-card">
+          📅 Lịch &amp; Âm lịch VN
+          <small>Tuần/Tháng/Năm</small>
+        </a>
+        <a href="tasks.html" class="switcher-card">
+          ⏰ Nhắc việc &amp; Báo thức
+          <small>Checklist, lặp &amp; chuông</small>
+        </a>
+        <a href="finance.html" class="switcher-card">
+          💳 Thu / Chi &amp; Thẻ
+          <small>Ngân hàng VN &amp; sao kê</small>
+        </a>
+        <a href="sync.html" class="switcher-card active">
+          ☁️ Đồng bộ Google Drive
+          <small>Đang xem</small>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; border-top: none; padding-top: 0;">
+        <span>© 2026 Trợ Lý Cá Nhân (com.personal.assistant).</span>
+        <span><a href="../index.html">Trang chủ</a> • <a href="../privacy.html">Chính sách quyền riêng tư</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

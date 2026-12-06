@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhắc việc &amp; Báo thức — Trợ Lý Cá Nhân</title>
+  <meta name="description" content="Chi tiết chức năng Nhắc việc nhóm, chu kỳ lặp linh hoạt, báo thức toàn màn hình và gia hạn nhanh của Trợ Lý Cá Nhân." />
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo.svg" alt="Logo Trợ Lý Cá Nhân" />
+        <span>
+          Trợ Lý Cá Nhân
+          <small>PersonalAssistant • Android</small>
+        </span>
+      </a>
+
+      <button class="mobile-toggle" type="button" data-mobile-toggle aria-expanded="false" aria-label="Mở menu">
+        ☰
+      </button>
+
+      <ul class="nav-menu" data-nav-menu>
+        <li><a href="../index.html" class="nav-link">Trang chủ</a></li>
+        <li class="has-submenu">
+          <button type="button" class="nav-link active" data-submenu-trigger aria-expanded="false">
+            Chức năng
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="submenu">
+            <li class="submenu-item">
+              <a href="calendar.html">
+                <span class="submenu-icon">📅</span>
+                <span><span class="submenu-title">Lịch &amp; Âm lịch Việt Nam</span><span class="submenu-desc">Chế độ Tuần/Tháng/Năm &amp; popup ngày</span></span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a href="tasks.html" class="active">
+                <span class="submenu-icon">⏰</span>
+                <span><span class="submenu-title">Nhắc việc &amp; Báo thức</span><span class="submenu-desc">Nhắc việc nhóm, lặp linh hoạt, Gia hạn</span></span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a href="finance.html">
+                <span class="submenu-icon">💳</span>
+                <span><span class="submenu-title">Thu / Chi &amp; Thẻ tín dụng</span><span class="submenu-desc">50+ ngân hàng VN &amp; cảnh báo sao kê</span></span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a href="sync.html">
+                <span class="submenu-icon">☁️</span>
+                <span><span class="submenu-title">Đồng bộ Google Drive</span><span class="submenu-desc">Offline-first với Room DB &amp; Drive AppData</span></span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li><a href="../privacy.html" class="nav-link">Quyền riêng tư</a></li>
+        <li><a href="../terms.html" class="nav-link">Điều khoản</a></li>
+        <li><a href="../index.html#contact" class="nav-link">Liên hệ</a></li>
+      </ul>
+
+      <a href="sync.html" class="nav-cta desktop-only">Tìm hiểu đồng bộ</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Trang chủ</a> / <a href="../index.html">Chức năng</a> / <span>Nhắc việc &amp; Báo thức</span>
+      </div>
+      <h1>Quản lý Nhắc việc, Checklist &amp; Báo thức</h1>
+      <p>Tạo nhanh lịch hẹn cá nhân hoặc nhóm công việc có lặp chu kỳ, nhận thông báo trước hạn và chuông báo thức toàn màn hình đáng tin cậy.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>Nhắc việc đơn &amp; Nhóm công việc</h3>
+          <p>Hỗ trợ cả ghi chú đơn và nhóm checklist theo dạng <strong>Checkbox</strong> (chọn nhiều), <strong>Radio</strong> (chọn 1) hoặc <strong>Thông báo</strong>, kèm tag gợi ý tùy biến.</p>
+        </div>
+
+        <div class="detail-box">
+          <h3>Chu kỳ lặp &amp; Bù trừ ngày</h3>
+          <p>Lặp theo Ngày, Tuần, Tháng, Năm với tùy chọn bù trừ (ví dụ: ngày 1 đầu tháng lùi 1 ngày thành ngày cuối tháng trước) và mốc kết thúc linh hoạt.</p>
+        </div>
+
+        <div class="detail-box">
+          <h3>Báo thức toàn màn hình</h3>
+          <p>Đặt báo thức chính xác qua <code>AlarmManager</code>, hỗ trợ nhắc trước N phút, mở nhanh app liên kết (ngân hàng/ví) và nút <strong>Xong / ✕ Từ bỏ / Gia hạn</strong>.</p>
+        </div>
+      </div>
+
+      <div class="subpage-switcher">
+        <a href="calendar.html" class="switcher-card">
+          📅 Lịch &amp; Âm lịch VN
+          <small>Tuần/Tháng/Năm</small>
+        </a>
+        <a href="tasks.html" class="switcher-card active">
+          ⏰ Nhắc việc &amp; Báo thức
+          <small>Đang xem</small>
+        </a>
+        <a href="finance.html" class="switcher-card">
+          💳 Thu / Chi &amp; Thẻ
+          <small>Ngân hàng VN &amp; sao kê</small>
+        </a>
+        <a href="sync.html" class="switcher-card">
+          ☁️ Đồng bộ Google Drive
+          <small>AppData riêng tư</small>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; border-top: none; padding-top: 0;">
+        <span>© 2026 Trợ Lý Cá Nhân (com.personal.assistant).</span>
+        <span><a href="../index.html">Trang chủ</a> • <a href="../privacy.html">Chính sách quyền riêng tư</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>
